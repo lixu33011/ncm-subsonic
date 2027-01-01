@@ -220,18 +220,18 @@ export const ncm = {
   },
 
   async newAlbums(limit = 100, offset = 0) {
-      const data = await request('/top/album', {
-        type: process.env.ALBUM_RANK_TYPE || 'hot',
-        limit,
-        offset
-     })
+    const data = await request('/top/album', {
+      type: 'hot',
+      limit,
+      offset
+    })
 
     return pickArray(data, [
-       ['albums'],
-       ['data', 'albums'],
-       ['result', 'albums']
+      ['albums'],
+      ['data', 'albums'],
+      ['result', 'albums']
     ])
-  },
+ },
 
   async newSongs(limit = 100, type = 0) {
     // 新歌速递：type=0 全部，7 华语，96 欧美，8 日本，16 韩国。
