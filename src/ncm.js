@@ -221,7 +221,7 @@ export const ncm = {
 
   async newAlbums(limit = 100, offset = 0) {
       const data = await request('/top/album', {
-        type: 'hot',
+        type: process.env.ALBUM_RANK_TYPE || 'hot',
         limit,
         offset
      })
