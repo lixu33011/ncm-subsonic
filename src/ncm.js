@@ -221,7 +221,8 @@ export const ncm = {
 
   async newAlbums(limit = 100, offset = 0) {
     const data = await request('/top/album', {
-      type: 'hot',
+      cat: '怀旧',
+      order: 'hot',
       limit,
       offset
     })
