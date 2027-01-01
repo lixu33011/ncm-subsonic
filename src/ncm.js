@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { config } from './config.js'
 import { logger } from './logger.js'
-
+async 
 export const requestContext = new AsyncLocalStorage()
 
 async function request(path, params = {}, options = {}) {
@@ -221,7 +221,7 @@ export const ncm = {
 
   async newAlbums(limit = 100, offset = 0) {
       const data = await request('/top/album', {
-        type: process.env.ALBUM_RANK_TYPE || 'hot',
+        type: 'hot',
         limit,
         offset
      })
