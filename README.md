@@ -99,7 +99,7 @@ ncm-subsonic-v1.3.8/
 默认地址：
 
 ```env
-NCM_API_BASE=https://mi.330115558.cc.cd
+NCM_API_BASE=https://mi.33.cc.cd
 ```
 
 如果是本机自建，例如 NCM API 监听 `3000` 端口：
@@ -117,9 +117,9 @@ NCM_API_BASE=http://host.docker.internal:3000
 建议先直接验证上游接口：
 
 ```bash
-curl "https://mi.330115558.cc.cd/search?keywords=周杰伦&limit=5&offset=0"
-curl "https://mi.330115558.cc.cd/playlist/detail?id=歌单ID"
-curl "https://mi.330115558.cc.cd/song/url/match?id=歌曲ID"
+curl "https://mi.38.cc.cd/search?keywords=周杰伦&limit=5&offset=0"
+curl "https://mi.358.cc.cd/playlist/detail?id=歌单ID"
+curl "https://mi.3358.cc.cd/song/url/match?id=歌曲ID"
 ```
 
 如果这些接口本身返回非 JSON、`404`、`502` 或空数据，适配层也无法正常工作。
@@ -152,7 +152,7 @@ npm start
 
 ```text
 NCM Subsonic adapter listening on http://0.0.0.0:4533
-NCM API: https://mi.330115558.cc.cd
+NCM API: https://mi.38.cc.cd
 ```
 
 ### 5.2 Linux / macOS
@@ -240,7 +240,7 @@ docker compose up -d --build
 |---|---:|---|
 | `PORT` | `4533` | Subsonic 服务监听端口。 |
 | `HOST` | `0.0.0.0` | 监听地址；只允许本机访问可改为 `127.0.0.1`。 |
-| `NCM_API_BASE` | `https://mi.330115558.cc.cd` | NCM Enhanced 基础地址，末尾 `/` 会自动去除。 |
+| `NCM_API_BASE` | `https://micc.cd` | NCM Enhanced 基础地址，末尾 `/` 会自动去除。 |
 | `NCM_COOKIE` | 空 | 仅保留兼容字段；公开模式不会发送 Cookie。 |
 | `NCM_USERNAME` | `admin` | MA 连接使用的 Subsonic 用户名。 |
 | `NCM_PASSWORD` | `change-me` | MA 连接使用的 Subsonic 密码。 |
@@ -343,7 +343,7 @@ curl http://127.0.0.1:4533/health
   "service": "ncm-subsonic-adapter",
   "version": "1.4.7",
   "mode": "public-discover-no-account",
-  "ncmBase": "https://mi.330115558.cc.cd",
+  "ncmBase": "https://mi58.cc.cd",
   "cookieConfigured": false
 }
 ```
