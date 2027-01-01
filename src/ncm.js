@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { config } from './config.js'
 import { logger } from './logger.js'
-async 
+
 export const requestContext = new AsyncLocalStorage()
 
 async function request(path, params = {}, options = {}) {
@@ -219,23 +219,15 @@ export const ncm = {
     ])
   },
 
-  async newAlbums(limit = 100, offset = 0) {
-    const data = await request('/search', {
-      keywords: '怀旧',
-      type: 10,
-      limit,
-      offset
-    })
+  async newAlbums(limit = 100) {
+    const data = await request('/album/newest', { limit })
+    return pickArray(data, [
+      ['albums'],
+      ['data', 'albums']
+    ])
+  },
 
-   return pickArray(data, [
-     ['result', 'albums'],
-     ['data', 'albums'],
-     ['albums']
-   ])
- }，
-
-
-  async newSongs(limit = 100, type = 7) {
+  async newSongs(limit = 100, type = 0) {
     // 新歌速递：type=0 全部，7 华语，96 欧美，8 日本，16 韩国。
     const data = await request('/top/song', { type })
     return pickArray(data, [
