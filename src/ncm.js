@@ -219,11 +219,17 @@ export const ncm = {
     ])
   },
 
-  async newAlbums(limit = 100) {
-    const data = await request('/album/newest', { limit })
+  async newAlbums(limit = 100, offset = 0) {
+      const data = await request('/top/album', {
+        type: process.env.ALBUM_RANK_TYPE || 'hot',
+        limit,
+        offset
+     })
+
     return pickArray(data, [
-      ['albums'],
-      ['data', 'albums']
+       ['albums'],
+       ['data', 'albums'],
+       ['result', 'albums']
     ])
   },
 
